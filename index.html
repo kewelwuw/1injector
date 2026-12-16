@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLBB AI Skin Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><div><b>SKINFORGE</b><small>MLBB AI STUDIO</small></div></div>
+      <nav>
+        <a class="active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a href="#generator">✧ <span>AI Generator</span></a>
+        <a href="#uploads">⇧ <span>My Uploads</span></a>
+        <a href="#history">◷ <span>Generation History</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> AI workspace ready</div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div class="mobile-brand">✦ SKINFORGE</div>
+        <div class="crumb">Workspace <span>/</span> AI Skin Generator</div>
+        <div class="profile"><span class="avatar">U</span><span>Creator</span></div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">CREATIVE WORKSPACE · 01</div>
+          <h1>AI Skin <em>Generator</em></h1>
+          <p>Turn your ideas and reference files into original Mobile Legends-inspired skin concepts.</p>
+          <a class="primary-link" href="#generator">Start creating <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="hero-symbol">✧</div><div class="hero-label">CREATE<br>WITHOUT LIMITS</div>
+        </div>
+      </section>
+
+      <section class="section-head" id="generator">
+        <div><div class="eyebrow">YOUR WORKFLOW</div><h2>Generate a skin concept</h2></div>
+        <span class="step-pill">STEP 01 — UPLOAD</span>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel upload-panel" id="uploads">
+          <div class="panel-title"><span class="number">01</span><div><h3>Upload reference file</h3><p>Add an Android reference or a design asset.</p></div></div>
+          <label class="dropzone" for="fileInput" id="dropzone">
+            <span class="upload-icon">⇧</span>
+            <strong>Drop your file here</strong>
+            <span>or <u>browse files</u></span>
+            <small>Images, TXT, JSON or ZIP · Max 25 MB</small>
+            <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,.json,.zip">
+          </label>
+          <div class="file-info" id="fileInfo">No file selected</div>
+          <div class="field-note">Only use files you own or are authorized to use. Uploaded game scripts are treated as reference material and are not modified or converted.</div>
+        </section>
+
+        <section class="panel settings-panel">
+          <div class="panel-title"><span class="number">02</span><div><h3>Skin concept settings</h3><p>Describe the look you want to create.</p></div></div>
+          <label class="field-label" for="heroName">Hero / character name</label>
+          <input id="heroName" class="text-input" placeholder="e.g. Your favorite hero">
+          <label class="field-label" for="style">Skin style</label>
+          <select id="style" class="text-input">
+            <option>Legendary fantasy</option><option>Cyberpunk</option><option>Celestial / divine</option>
+            <option>Dark assassin</option><option>Neon futuristic</option><option>Original anime-inspired</option>
+          </select>
+          <label class="field-label" for="platform">Design target</label>
+          <select id="platform" class="text-input">
+            <option>iOS — concept specification</option>
+            <option>Android — concept specification</option>
+            <option>Cross-platform — concept specification</option>
+          </select>
+          <label class="field-label" for="prompt">Describe your skin</label>
+          <textarea id="prompt" class="text-input prompt-box" placeholder="Describe colors, costume, effects, weapon, atmosphere..."></textarea>
+          <button class="generate-btn" id="generateBtn">✧ Generate skin concept <span>→</span></button>
+          <p class="disclaimer">Demo interface: connect your own authorized AI image-generation API to generate actual artwork.</p>
+        </section>
+      </div>
+
+      <section class="panel result-panel" id="history">
+        <div class="result-head"><div><div class="eyebrow">YOUR CREATION</div><h2>Concept output</h2></div><span class="result-status" id="resultStatus">Waiting for input</span></div>
+        <div class="result-content" id="resultContent">
+          <div class="empty-art">✧</div>
+          <div><h3>Your next skin concept starts here</h3><p>Upload a reference, choose a style, and write a prompt. Your design brief will appear here.</p></div>
+        </div>
+        <button class="secondary-btn" id="downloadBtn" disabled>↓ Download concept brief (.txt)</button>
+      </section>
+      <footer>SKINFORGE STUDIO <span>Independent creative concept tool · Not affiliated with MOONTON</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
